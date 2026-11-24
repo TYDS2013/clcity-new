@@ -5,6 +5,7 @@
       CDN 不可用时回退到 common.js 内置解析器
    3. 自动修正图片/链接相对路径
    4. 提取 h1~h3 生成右侧目录并滚动高亮
+   5. 适配移动端：点击右下角按钮，目录从右侧滑出
    ========================================================== */
 (function () {
   'use strict';
@@ -124,6 +125,37 @@
     onScroll();
   }
 
+  /* ---------- 移动端目录抽屉控制 ---------- */
+  function setupMobileToc() {
+    var toggleBtn = document.getElementById('tocToggle');
+    var closeBtn = document.getElementById('tocClose');
+    var overlay = document.getElementById('tocOverlay');
+    var aside = document.querySelector('.article-aside');
+
+    if (!toggleBtn || !aside) return;
+
+    function openToc() {
+      aside.classList.add('is-open');
+      if (overlay) overlay.classList.add('is-open');
+    }
+
+    function closeToc() {
+      aside.classList.remove('is-open');
+      if (overlay) overlay.classList.remove('is-open');
+    }
+
+    toggleBtn.addEventListener('click', openToc);
+    if (closeBtn) closeBtn.addEventListener('click', closeToc);
+    if (overlay) overlay.addEventListener('click', closeToc);
+
+    // 点击目录中的链接后，自动关闭抽屉（移动端）
+    aside.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A' && window.innerWidth <= 960) {
+        closeToc();
+      }
+    });
+  }
+
   /* ---------- 渲染文章 ---------- */
   function render(meta, body) {
     var title = meta.title || '未命名文章';
@@ -154,6 +186,10 @@
     var toc = buildToc();
     tocBox.innerHTML = Site.renderToc(toc);
     setupTocHighlight();
+    setupMobileToc(); // 初始化移动端抽屉
+
+     // 👇 新增这一行：通知外部，文章已渲染完成（包含图片已插入DOM）
+    document.dispatchEvent(new Event('articleRendered'));
   }
 
   /* ---------- 启动 ---------- */
@@ -185,3 +221,5 @@
     boot();
   }
 })();
+
+

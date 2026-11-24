@@ -43,8 +43,15 @@
     state.index = 0;
 
     viewport.innerHTML = slides.map(function (s, i) {
+      // 自动修正链接：如果写的是 .md 文件，自动转为渲染页
+      var realLink = s.link || '#';
+      if (realLink.endsWith('.md') && realLink.indexOf('article.html') === -1) {
+        var fileName = realLink.split('/').pop(); // 提取文件名
+        realLink = SITE_ROOT + 'pages/article.html?post=' + encodeURIComponent(fileName);
+      }
+
       return '<a class="carousel__slide' + (i === 0 ? ' is-active' : '') + '"' +
-        ' href="' + Site.escapeHtml(s.link) + '">' +
+        ' href="' + Site.escapeHtml(realLink) + '">' +
         '<img src="' + Site.escapeHtml(SITE_ROOT + s.image) + '"' +
         ' alt="' + Site.escapeHtml(s.title || '') + '"' +
         (i === 0 ? '' : ' loading="lazy"') + '></a>';
@@ -138,4 +145,58 @@
         '<br><small>请通过服务器或 GitHub Pages 访问。</small></li>';
     }
   });
+
+  var homeGalleryGrid = document.getElementById('homeGalleryGrid');
+  if (homeGalleryGrid) {
+    Site.fetchJSON('gallery/gallery.json').then(function (galleryData) {
+      var albums = galleryData.albums || [];
+      if (!albums.length) {
+        homeGalleryGrid.innerHTML = '<p class="empty">图库暂无图片。</p>';
+        return;
+      }
+      
+      var html = '';
+      var count = 0;
+      // 提取相册的封面或第一张图，最多提取 4 张
+      for (var i = 0; i < albums.length; i++) {
+        var album = albums[i];
+        if (count >= 4) break;
+        if (!album.images || album.images.length === 0) continue;
+        
+        var imgName = album.cover || album.images[0];
+        var imgSrc = Site.root + 'gallery/' + album.folder + '/' + imgName;
+        
+        // 点击直接跳转到图库页
+        html += '<a class="gallery-img-wrapper" href="pages/gallery.html" title="' + Site.escapeHtml(album.name) + '">' +
+                  '<img src="' + Site.escapeHtml(imgSrc) + '" alt="' + Site.escapeHtml(album.name) + '" loading="lazy">' +
+                '</a>';
+        count++;
+      }
+      homeGalleryGrid.innerHTML = html;
+    }).catch(function (e) {
+      homeGalleryGrid.innerHTML = '<p class="empty">图库加载失败。</p>';
+    });
+  }
 })();
+
+
+  /* ---------- 建站天数计算 ---------- */
+  // 假设建站日期是 2024 年 1 月 1 日，您可以根据实际情况修改
+  var siteStartDate = new Date("2026--01T00:00:00"); 
+  
+  function updateSiteStats(lastUpdated) {
+    // 1. 计算运行天数
+    var now = new Date();
+    var diff = now.getTime() - siteStartDate.getTime();
+    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    var daysEl = document.getElementById('siteDays');
+    if (daysEl) daysEl.textContent = days;
+
+    // 2. 显示上次更新时间
+    var updateEl = document.getElementById('lastUpdate');
+    if (updateEl && lastUpdated) {
+      updateEl.textContent = lastUpdated;
+    } else if (updateEl) {
+      updateEl.textContent = "暂无记录";
+    }
+  }

@@ -18,6 +18,66 @@
     return root || './';
   })();
 
+
+  /* ==========================================================
+     新增：Touch Bar 加载伪动画 + 开屏动画
+     ========================================================== */
+  (function initLoaders() {
+    // 1. 注入 Touch Bar 进度条
+    var progressBar = document.createElement('div');
+    progressBar.className = 'page-progress-bar';
+    progressBar.id = 'pageProgressBar';
+    document.body.appendChild(progressBar);
+
+    // 模拟进度条加载动画
+    var progress = 0;
+    var timer = setInterval(function () {
+      if (progress < 80) {
+        progress += Math.random() * 10;
+        progressBar.style.width = progress + '%';
+      }
+    }, 150);
+
+    // 页面加载完成后进度拉满并隐藏
+    window.addEventListener('load', function () {
+      clearInterval(timer);
+      progressBar.style.width = '100%';
+      setTimeout(function () {
+        progressBar.style.opacity = '0';
+        setTimeout(function () {
+          if (progressBar.parentNode) progressBar.parentNode.removeChild(progressBar);
+        }, 400); // 等待 CSS 渐隐过渡结束
+      }, 200);
+    });
+
+    // 2. 注入开屏动画
+    // 使用 sessionStorage 控制：只有当前标签页第一次打开（或直接输入网址进入）时显示
+    if (!sessionStorage.getItem('cuilin_splash_shown')) {
+      sessionStorage.setItem('cuilin_splash_shown', 'true');
+
+      var splash = document.createElement('div');
+      splash.className = 'site-splash';
+      splash.id = 'siteSplash';
+      splash.innerHTML = `
+        <div class="site-splash-inner">
+          <img src="${SITE_ROOT}img/favicon.svg" alt="Logo" class="site-splash-logo">
+          <h1>翠林城</h1>
+          <p>正在进入城市综合政务服务中心…</p>
+        </div>
+      `;
+      document.body.appendChild(splash);
+
+      // 动画结束后移除遮罩层
+      setTimeout(function () {
+        splash.classList.add('fade-out');
+        setTimeout(function () {
+          if (splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 600); // 等待 CSS 渐隐过渡结束
+      }, 1200); // 停留 1.2 秒后开始渐隐
+    }
+  })();
+  /* ========================================================== */
+
   /* ---------- 2. 文本 / JSON 加载（带内存缓存） ---------- */
   var textCache = Object.create(null);
   var jsonCache = Object.create(null);
@@ -100,6 +160,11 @@
     // 链接
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, txt, url) {
       var href = /^(https?:|mailto:|#|\/)/i.test(url) ? url : resolve(url);
+      // 如果正文里链接了 md 文件，强制转为渲染页
+      if (href.endsWith('.md') && href.indexOf('article.html') === -1) {
+        var fileName = href.split('/').pop();
+        href = SITE_ROOT + 'pages/article.html?post=' + encodeURIComponent(fileName);
+      }
       return '<a href="' + escapeHtml(href) + '">' + txt + '</a>';
     });
 
@@ -300,6 +365,33 @@
     highlightNav();
   }
 
+
+
+    /* ---------- 11. 全站统一时钟 ---------- */
+  function initClock() {
+    var clockEl = document.getElementById('siteClock');
+    if (!clockEl) return;
+
+    var WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function update() {
+      var d = new Date();
+      clockEl.textContent =
+        d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' +
+        '星期' + WEEK[d.getDay()] + ' ' +
+        pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+    
+    update();
+    setInterval(update, 1000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initClock);
+  } else {
+    initClock();
+  }
+
   /* ---------- 对外暴露 ---------- */
   global.Site = {
     root: SITE_ROOT,
@@ -314,3 +406,41 @@
     loadPostMetas: loadPostMetas
   };
 })(window);
+
+// 简单的广告防御脚本（可放在 common.js 中）
+(function() {
+  'use strict';
+  var adKeywords = ['openapp', 'qqbrowser', 'ad-banner', 'download-app', 'open-in-app'];
+  
+  var observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      mutation.addedNodes.forEach(function(node) {
+        if (node.nodeType !== 1) return; // 只处理元素节点
+        var id = (node.id || '').toLowerCase();
+        var className = (node.className || '').toLowerCase();
+        
+        // 如果 id 或 class 包含广告关键词，且元素覆盖面积较大，则移除
+        var isSuspicious = adKeywords.some(function(keyword) {
+          return id.indexOf(keyword) > -1 || className.indexOf(keyword) > -1;
+        });
+        
+        if (isSuspicious) {
+          // 可加判断：如果元素是 fixed 定位且宽高接近全屏，则移除
+          var style = window.getComputedStyle(node);
+          if (style.position === 'fixed' && (parseInt(style.width) > 200 || parseInt(style.height) > 200)) {
+            node.remove();
+          }
+        }
+      });
+    });
+  });
+  
+  // 开始监测
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true });
+  } else {
+    document.addEventListener('DOMContentLoaded', function() {
+      observer.observe(document.body, { childList: true, subtree: true });
+    });
+  }
+})();

@@ -66,6 +66,8 @@ cover: ../img/cover-example.svg
 
 感谢广大市民对翠林城建设的关心与支持。
 
+![](../img/favicon.svg)
+
 ---
 
 *翠林城建设管理办公室*

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图库 · 翠林城</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/index-css.css">
+</head>
+<body>
+
+<header class="top-banner top-banner--small">
+  <img class="top-banner__bg" src="../img/banner.svg" alt="翠林城城市风貌">
+  <div class="top-banner__inner">
+    <div class="brand">
+      <img class="brand__mark" src="../img/favicon.svg" alt="翠林城图标" width="44" height="44">
+      <div class="brand__text">
+        <h1 class="brand__name">翠林城</h1>
+        <p class="brand__sub">翠林城 · 综合政务服务中心</p>
+      </div>
+    </div>
+    <div class="clock" id="siteClock">正在加载时间…</div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar__inner">
+    <nav class="main-nav" aria-label="主导航">
+      <ul>
+        <li><a href="../index.html">主页</a></li>
+        <li><a href="news.html">要闻</a></li>
+        <li><a href="service.html" class="active">服务</a></li>
+        <li><a href="feedback.html">反馈</a></li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+    </nav>
+    <form class="search" onsubmit="location.href='../index.html';return false;">
+      <input type="search" placeholder="搜索要闻…" aria-label="站内搜索">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</div>
+
+<main class="container" id="main">
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href="../index.html">主页</a> &gt; <a href="service.html">服务</a> &gt; <span>城市图库</span>
+  </nav>
+
+  <section class="panel page-panel">
+    <div class="panel__head">
+      <h2 id="galleryTitle">城市图库</h2>
+      <button class="gallery-back-btn" id="galleryBackBtn" hidden>&larr; 返回分类</button>
+    </div>
+    
+    <div class="gallery-content">
+      <!-- 分类列表容器 -->
+      <div class="gallery-albums" id="galleryAlbums">
+        <p class="empty">正在读取图库目录…</p>
+      </div>
+      
+      <!-- 图片网格容器 -->
+      <div class="gallery-grid" id="galleryGrid" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <!-- 第1层：名言区 -->
+  <div class="footer-quote">
+    <div class="footer-quote__inner">
+      <span class="footer-quote__mark">“</span>
+      <p class="footer-quote__text" id="footerQuoteText">正在生成今日名言…</p>
+      <span class="footer-quote__author" id="footerQuoteAuthor"></span>
+    </div>
+  </div>
+
+  <!-- 第2层：导航与信息区 -->
+  <div class="footer-main">
+    <div class="footer-main__inner">
+      <div class="footer-brand">
+        <img src="../img/favicon.svg" alt="翠林城" width="40" height="40">
+        <div>
+          <p class="footer-brand__name">翠林城</p>
+          <p class="footer-brand__desc">我的世界城市反馈平台 · 绿色 · 宜居 · 有序</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="../index.html">首页</a>
+        <a href="news.html">要闻</a>
+        <a href="service.html">服务</a>
+        <a href="feedback.html">反馈</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 第3层：统计条 -->
+  <div class="footer-stats">
+    <div class="footer-stats__inner">
+      <span>本站已安全运行 <strong id="siteDays">--</strong> 天</span>
+      <span class="footer-stats__sep">|</span>
+      <span>上次更新时间：<strong id="lastUpdate">--</strong></span>
+    </div>
+  </div>
+
+  <!-- 第4层：版权栏 -->
+  <div class="footer-bottom">
+    <div class="footer-bottom__inner">
+      <p>© 2024–2026 翠林城市民服务中心 · 玩家自建非商业站点</p>
+      <p>本站与 Mojang Studios 及微软无关</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script src="../js/gallery-js.js"></script>
+<!-- 引入图片查看器 -->
+<script src="../js/lightbox.js"></script>
+<script>
+  (function(){var el=document.getElementById('siteClock');var W=['日','一','二','三','四','五','六'];
+  function p(n){return n<10?'0'+n:''+n;}
+  function t(){if(!el)return;var d=new Date();el.textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+W[d.getDay()]+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
+  t();setInterval(t,1000);})();
+</script>
+
+
+<script src="../js/common.js"></script>
+<script src="../js/footer-stats.js"></script>
+</body>
+</html>

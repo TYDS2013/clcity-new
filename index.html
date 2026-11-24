@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="翠林城 —— 我的世界城市反馈平台，发布城市要闻、服务指南与意见反馈。">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-transform">
+<meta http-equiv="Cache-Control" content="no-siteapp">
 <title>翠林城 · 主页</title>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/index-css.css">
@@ -71,17 +75,96 @@
       </div>
     </section>
 
-  </div>
+      <!-- 原有结束标签 -->
+    </div> 
+    
+    <!-- 新增：精选图集 -->
+    <section class="panel home-section">
+      <div class="panel__head">
+        <h2>城市掠影</h2>
+        <a class="more" href="pages/gallery.html">进入图库 &gt;</a>
+      </div>
+      <div class="gallery-grid" id="homeGalleryGrid" style="margin-top: 16px;">
+        <p class="empty">正在读取精选图片…</p>
+      </div>
+    </section>
+
+    <!-- 新增：常用服务快捷入口 -->
+    <section class="panel home-section">
+      <div class="panel__head">
+        <h2>常用服务</h2>
+        <a class="more" href="pages/service.html">全部服务 &gt;</a>
+      </div>
+      <div class="service-grid" style="margin-top: 16px;">
+        <a class="service-card" href="pages/gallery.html">
+          <span class="service-card__icon">🖼️</span>
+          <p class="service-card__title">城市图库</p>
+          <p class="service-card__desc">浏览翠林城的自然风光、建筑截图等精美图片。</p>
+        </a>
+        <a class="service-card" href="https://cjyj.top/clcity-map/" target="_blank">
+          <span class="service-card__icon">🗺️</span>
+          <p class="service-card__title">查看地图</p>
+          <p class="service-card__desc">打开在线地图，查看城区道路、轨道交通分布。</p>
+        </a>
+        <a class="service-card" href="pages/feedback.html">
+          <span class="service-card__icon">📝</span>
+          <p class="service-card__title">提交反馈</p>
+          <p class="service-card__desc">提交城市建设意见与建议，查看处理情况。</p>
+        </a>
+      </div>
+    </section>
+
+  </div> <!-- 注意：这里保留原本 main 里的闭合标签 -->
+</main>
+
+
+
 </main>
 
 <footer class="site-footer">
+  <!-- 第1层：名言区 -->
+  <div class="footer-quote">
+    <div class="footer-quote__inner">
+      <span class="footer-quote__mark">“</span>
+      <p class="footer-quote__text" id="footerQuoteText">正在生成今日名言…</p>
+      <span class="footer-quote__author" id="footerQuoteAuthor"></span>
+    </div>
+  </div>
+
+  <!-- 第2层：导航与信息区 -->
+  <div class="footer-main">
+    <div class="footer-main__inner">
+      <div class="footer-brand">
+        <img src="img/favicon.svg" alt="翠林城" width="40" height="40">
+        <div>
+          <p class="footer-brand__name">翠林城</p>
+          <p class="footer-brand__desc">我的世界城市反馈平台 · 绿色 · 宜居 · 有序</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="pages/news.html">要闻</a>
+        <a href="pages/service.html">服务</a>
+        <a href="pages/feedback.html">反馈</a>
+        <a href="pages/about.html">关于</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 第3层：统计条 -->
+  <div class="footer-stats">
+    <div class="footer-stats__inner">
+      <span>本站已安全运行 <strong id="siteDays">--</strong> 天</span>
+      <span class="footer-stats__sep">|</span>
+      <span>上次更新时间：<strong id="lastUpdate">--</strong></span>
+    </div>
+  </div>
+
+  <!-- 第4层：版权栏 -->
   <div class="footer-bottom">
     <div class="footer-bottom__inner">
-      <p>翠林城市民服务中心</p>
-      <p class="footer-bottom__links">
-        <a href="pages/about.html">关于我们</a>
-        <a href="pages/feedback.html">意见反馈</a>
-      </p>
+      <p>© 2024–2026 翠林城市民服务中心 · 玩家自建非商业站点</p>
+      <p>本站与 Mojang Studios 及微软无关</p>
     </div>
   </div>
 </footer>
@@ -90,5 +173,7 @@
 
 <script src="js/common.js"></script>
 <script src="js/index-js.js"></script>
+<script src="js/common.js"></script>
+<script src="js/footer-stats.js"></script>
 </body>
 </html>
