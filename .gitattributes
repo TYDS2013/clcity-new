@@ -1,0 +1,7 @@
+# 统一行尾：文本入库用 LF，检出时 .bat 保持 CRLF 以便 cmd 正常解析
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
