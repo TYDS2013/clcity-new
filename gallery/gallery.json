@@ -5,18 +5,7 @@
       "folder": "test",
       "cover": "banner.png",
       "images": [
-        "banner.png",
-        "park.jpg",
-        "station.jpg"
-      ]
-    },
-    {
-      "name": "轨道交通",
-      "folder": "轨道交通",
-      "cover": "train.jpg",
-      "images": [
-        "cover.jpg",
-        "train.jpg"
+        "banner.png"
       ]
     }
   ]

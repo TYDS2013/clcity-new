@@ -2,7 +2,6 @@
     "posts":  [
                   "example.md",
                   "1.md",
-                  ".md",
                   "test1.md"
               ],
     "slides":  [
@@ -14,12 +13,12 @@
                    {
                        "image":  "img/slide2.svg",
                        "title":  "城市轨道交通 2 号线站点周边环境提升工程顺利完成",
-                       "link":  "pages/notice.html"
+                       "link":  "#"
                    },
                    {
                        "image":  "img/slide3.svg",
                        "title":  "关于 11 月城市维护施工期间临时交通调整的公告",
-                       "link":  "pages/notice.html"
+                       "link":  "#"
                    },
                    {
                        "image":  "img/slide4.svg",
