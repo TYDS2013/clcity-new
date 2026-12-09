@@ -1,52 +1,34 @@
-/* 翠林城 · 404 页面玩法：灯笼跟随照亮 + 点击放置火把 */
+/* 翠林城 · 404 页面玩法：手电筒式亮区 + 火把光标 */
 (function () {
   'use strict';
 
   var scene = document.getElementById('errScene');
   if (!scene) return;
 
-  var lantern = scene.querySelector('.err-lantern');
+  var torch = scene.querySelector('.err-torch-light');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 尊重系统“减少动态效果”设置：不启用光照玩法
-  if (reduceMotion || !lantern) return;
+  // 系统开启“减少动态效果”时，保持静态半暗场景
+  if (reduceMotion || !torch) return;
 
-  var MAX_TORCHES = 6;
-
-  function moveLantern(clientX, clientY) {
+  function light(clientX, clientY) {
     var rect = scene.getBoundingClientRect();
-    lantern.style.transform = 'translate(' + (clientX - rect.left) + 'px,' + (clientY - rect.top) + 'px)';
+    var x = clientX - rect.left;
+    var y = clientY - rect.top;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+
+    scene.style.setProperty('--x', x + 'px');
+    scene.style.setProperty('--y', y + 'px');
+    torch.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     scene.classList.add('is-lit');
   }
 
   scene.addEventListener('pointermove', function (e) {
-    moveLantern(e.clientX, e.clientY);
+    light(e.clientX, e.clientY);
   }, { passive: true });
 
   scene.addEventListener('pointerdown', function (e) {
-    if (e.button !== undefined && e.button !== 0) return;
-    moveLantern(e.clientX, e.clientY);
-
-    var rect = scene.getBoundingClientRect();
-    var torch = document.createElement('span');
-    torch.className = 'err-torch';
-    torch.style.left = (e.clientX - rect.left) + 'px';
-    torch.style.top = (e.clientY - rect.top) + 'px';
-    torch.innerHTML = '<span class="err-torch__glow"></span><span class="err-torch__icon">🔥</span>';
-
-    scene.appendChild(torch);
-
-    var torches = scene.querySelectorAll('.err-torch');
-    if (torches.length > MAX_TORCHES) {
-      scene.removeChild(torches[0]);
-    }
-
-    window.setTimeout(function () {
-      torch.classList.add('is-out');
-    }, 7000);
-    window.setTimeout(function () {
-      if (torch.parentNode === scene) scene.removeChild(torch);
-    }, 8200);
+    light(e.clientX, e.clientY);
   });
 
   scene.addEventListener('pointerleave', function () {
