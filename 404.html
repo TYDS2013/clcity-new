@@ -4,174 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
-<!-- 站点部署在 /clcity-new/ 子路径下；若迁移到域名根目录，把 base 改为 / 即可 -->
-<base href="/clcity-new/">
 <title>页面未找到 · 翠林城</title>
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/index-css.css">
-<style>
-  /* ===== 404 页面专属样式（仅作用于 .err-*，不影响全站） ===== */
-  .err-panel{margin-bottom:26px;}
-  .err-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:center;}
-  .err-copy{animation:err-in .55s cubic-bezier(.2,.8,.2,1) both;}
-  .err-badge{
-    display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:999px;
-    background:var(--primary-soft);color:var(--primary-dark);
-    font-size:12.5px;font-weight:700;letter-spacing:.5px;border:1px solid var(--primary-line);
-  }
-  .err-title{margin:0 0 12px;font-size:40px;line-height:1.25;color:var(--ink);letter-spacing:2px;}
-  .err-title em{font-style:normal;color:var(--primary);}
-  .err-desc{margin:0 0 22px;font-size:15px;line-height:1.9;color:var(--muted);max-width:52ch;}
-  .err-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
-  .err-btn{
-    display:inline-flex;align-items:center;justify-content:center;
-    padding:9px 20px;border-radius:999px;border:1px solid var(--primary-line);
-    background:#fff;color:var(--primary-dark);font-size:14px;text-decoration:none;
-    transition:background .18s,border-color .18s,color .18s,box-shadow .18s;
-  }
-  .err-btn:hover{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark);text-decoration:none;}
-  .err-btn--primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(46,139,87,.25);}
-  .err-btn--primary:hover{background:var(--primary-dark);color:#fff;}
-  .err-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13px;color:var(--muted);}
-  .err-links a{color:var(--primary-dark);}
-  .err-visual{margin:0;text-align:center;}
-  .err-visual img{
-    width:min(100%,340px);height:auto;display:block;margin:0 auto;
-    filter:drop-shadow(0 10px 24px rgba(28,43,34,.16));
-    animation:err-in .6s cubic-bezier(.2,.8,.2,1) both, err-float 4.5s ease-in-out .7s infinite;
-    image-rendering:pixelated;
-  }
-  .err-visual figcaption{margin-top:10px;font-size:12.5px;color:var(--muted);letter-spacing:1px;}
-  @keyframes err-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  @keyframes err-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-  @media (max-width:900px){
-    .err-grid{grid-template-columns:1fr;gap:22px;}
-    .err-visual{order:-1;}
-    .err-title{font-size:32px;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .err-copy,.err-visual img{animation:none;}
-  }
-</style>
 </head>
 <body>
-
-<a class="skip-link" href="#main">跳到主要内容</a>
-
-<header class="top-banner top-banner--small">
-  <img class="top-banner__bg" src="img/banner.svg" alt="翠林城城市风貌">
-  <div class="top-banner__inner">
-    <div class="brand">
-      <img class="brand__mark" src="img/favicon.svg" alt="翠林城图标" width="44" height="44">
-      <div class="brand__text">
-        <h1 class="brand__name">翠林城</h1>
-        <p class="brand__sub">翠林城 · 综合政务服务中心</p>
-      </div>
-    </div>
-    <div class="clock" id="siteClock">正在加载时间…</div>
-  </div>
-</header>
-
-<div class="toolbar">
-  <div class="toolbar__inner">
-    <nav class="main-nav" aria-label="主导航">
-      <ul>
-        <li><a href="index.html">主页</a></li>
-        <li><a href="pages/news.html">要闻</a></li>
-        <li><a href="pages/service.html">服务</a></li>
-        <li><a href="pages/feedback.html">反馈</a></li>
-        <li><a href="pages/about.html">关于</a></li>
-      </ul>
-    </nav>
-    <form class="search" action="pages/news.html" method="get" role="search">
-      <input type="search" name="q" placeholder="搜索要闻…" aria-label="站内搜索" autocomplete="off">
-      <button type="submit">搜索</button>
-    </form>
-  </div>
-</div>
-
-<main class="container" id="main">
-  <nav class="breadcrumb" aria-label="面包屑">
-    <a href="index.html">主页</a> &gt; <span>页面未找到</span>
-  </nav>
-
-  <section class="panel page-panel err-panel" aria-labelledby="errTitle">
-    <div class="err-grid">
-      <div class="err-copy">
-        <p class="err-badge">404 · 页面未找到</p>
-        <h2 class="err-title" id="errTitle">这条路<em>走丢了</em></h2>
-        <p class="err-desc">你访问的页面不存在、已被移动，或链接输错了。别担心，迷路的行者已经帮你把方向找回来了——回到主页，或者去要闻里搜一搜吧。</p>
-        <div class="err-actions">
-          <a class="err-btn err-btn--primary" href="index.html">返回首页</a>
-          <a class="err-btn" href="pages/news.html">前往要闻</a>
-          <a class="err-btn" href="pages/feedback.html">提交反馈</a>
-        </div>
-        <div class="err-links" aria-label="常用入口">
-          <span>可能想去：</span>
-          <a href="pages/gallery.html">城市图库</a>
-          <a href="pages/service.html">服务指南</a>
-          <a href="pages/about.html">关于我们</a>
-        </div>
-      </div>
-      <figure class="err-visual">
-        <img src="img/404.gif" alt="404 迷路的行者动画" width="408" height="408"
-             onerror="this.onerror=null;this.src='https://i.postimg.cc/NFvPNH3T/pa-xing-zhe.gif';">
-        <figcaption>迷路的行者 · 404</figcaption>
-      </figure>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <!-- 第1层：名言区 -->
-  <div class="footer-quote">
-    <div class="footer-quote__inner">
-      <span class="footer-quote__mark">“</span>
-      <p class="footer-quote__text" id="footerQuoteText">正在生成今日名言…</p>
-      <span class="footer-quote__author" id="footerQuoteAuthor"></span>
-    </div>
-  </div>
-
-  <!-- 第2层：导航与信息区 -->
-  <div class="footer-main">
-    <div class="footer-main__inner">
-      <div class="footer-brand">
-        <img src="img/favicon.svg" alt="翠林城" width="40" height="40">
-        <div>
-          <p class="footer-brand__name">翠林城</p>
-          <p class="footer-brand__desc">我的世界城市反馈平台 · 绿色 · 宜居 · 有序</p>
-        </div>
-      </div>
-      <nav class="footer-nav" aria-label="页脚导航">
-        <a href="index.html">首页</a>
-        <a href="pages/news.html">要闻</a>
-        <a href="pages/service.html">服务</a>
-        <a href="pages/feedback.html">反馈</a>
-        <a href="pages/about.html">关于</a>
-      </nav>
-    </div>
-  </div>
-
-  <!-- 第3层：统计条 -->
-  <div class="footer-stats">
-    <div class="footer-stats__inner">
-      <span>本站已安全运行 <strong id="siteDays">--</strong> 天</span>
-      <span class="footer-stats__sep">|</span>
-      <span>上次更新时间：<strong id="lastUpdate">--</strong></span>
-    </div>
-  </div>
-
-  <!-- 第4层：版权栏 -->
-  <div class="footer-bottom">
-    <div class="footer-bottom__inner">
-      <p>© 2024–2026 翠林城市民服务中心 · 玩家自建非商业站点</p>
-      <p>本站与 Mojang Studios 及微软无关</p>
-    </div>
-  </div>
-</footer>
-
-<script src="js/common.js"></script>
-<script src="js/footer-stats.js"></script>
+<script>
+(function () {
+  var path = location.pathname + location.search + location.hash;
+  var idx = path.indexOf('/clcity-new/');
+  var base = idx === 0 ? '/clcity-new/' : '/';
+  location.replace(base + 'pages/404.html?from=' + encodeURIComponent(path));
+})();
+</script>
+<noscript>
+  <p style="font-family:'Microsoft YaHei',sans-serif;text-align:center;margin-top:80px;">
+    页面不存在。<a href="/clcity-new/">返回首页</a>
+  </p>
+</noscript>
 </body>
 </html>
