@@ -3,9 +3,9 @@
     {
       "name": "城市风貌",
       "folder": "test",
-      "cover": "banner.png",
+      "cover": "banner.webp",
       "images": [
-        "banner.png"
+        "banner.webp"
       ]
     }
   ]

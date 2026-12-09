@@ -1,4 +1,4 @@
-﻿{
+{
     "posts":  [
                   "example.md",
                   "1.md",
@@ -6,7 +6,7 @@
               ],
     "slides":  [
                    {
-                       "image":  "img/slide1.png",
+                       "image":  "img/slide1.webp",
                        "title":  "翠林城中央公园改造方案公开征求意见，欢迎市民参与",
                        "link":  "pages/article.html?post=example.md"
                    },
@@ -26,7 +26,7 @@
                        "link":  "pages/service.html"
                    },
                    {
-                       "image":  "img/0011.jpg",
+                       "image":  "img/0011.webp",
                        "title":  "test1.md",
                        "link":  "pages/article.html?post=test1.md"
                    }

@@ -54,7 +54,7 @@
         ' href="' + Site.escapeHtml(realLink) + '">' +
         '<img src="' + Site.escapeHtml(SITE_ROOT + s.image) + '"' +
         ' alt="' + Site.escapeHtml(s.title || '') + '"' +
-        (i === 0 ? '' : ' loading="lazy"') + '></a>';
+        (i === 0 ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"') + '></a>';
     }).join('');
 
     dotsBox.innerHTML = slides.map(function (s, i) {
@@ -168,7 +168,7 @@
         
         // 点击直接跳转到图库页
         html += '<a class="gallery-img-wrapper" href="pages/gallery.html" title="' + Site.escapeHtml(album.name) + '">' +
-                  '<img src="' + Site.escapeHtml(imgSrc) + '" alt="' + Site.escapeHtml(album.name) + '" loading="lazy">' +
+                  '<img src="' + Site.escapeHtml(imgSrc) + '" alt="' + Site.escapeHtml(album.name) + '" loading="lazy" decoding="async">' +
                 '</a>';
         count++;
       }

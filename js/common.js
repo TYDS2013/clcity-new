@@ -154,7 +154,7 @@
 
     // 图片
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) {
-      return '<img src="' + escapeHtml(resolve(src)) + '" alt="' + alt + '" loading="lazy">';
+      return '<img src="' + escapeHtml(resolve(src)) + '" alt="' + alt + '" loading="lazy" decoding="async">';
     });
 
     // 链接

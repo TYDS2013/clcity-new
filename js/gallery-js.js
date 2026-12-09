@@ -34,7 +34,7 @@
           var coverSrc = album.cover ? getImageUrl(album.folder, album.cover) : '';
           return '<div class="gallery-album-card" data-name="' + album.name + '">' +
             '<div class="gallery-album-cover">' +
-              (coverSrc ? '<img src="' + coverSrc + '" alt="' + album.name + '" loading="lazy">' : '📁') +
+              (coverSrc ? '<img src="' + coverSrc + '" alt="' + album.name + '" loading="lazy" decoding="async">' : '📁') +
             '</div>' +
             '<h3>' + album.name + '</h3>' +
             '<p class="gallery-album-count">' + (album.images ? album.images.length : 0) + ' 张图片</p>' +
@@ -72,7 +72,7 @@
     gridContainer.innerHTML = album.images.map(function (imgName) {
       var fullSrc = getImageUrl(album.folder, imgName);
       return '<div class="gallery-img-wrapper">' +
-        '<img src="' + fullSrc + '" alt="' + folderName + '" loading="lazy">' +
+        '<img src="' + fullSrc + '" alt="' + folderName + '" loading="lazy" decoding="async">' +
       '</div>';
     }).join('');
 
