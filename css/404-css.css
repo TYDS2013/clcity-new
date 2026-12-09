@@ -1,0 +1,140 @@
+/* 翠林城 · 404 页面样式 */
+
+.err-hero {
+  padding: 34px 0 8px;
+  text-align: center;
+}
+
+.err-title {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.35;
+  color: var(--ink);
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.err-scene {
+  position: relative;
+  height: clamp(280px, 44vh, 460px);
+  margin: 10px 0 40px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #141020 url('../img/404-night.png') center / cover no-repeat;
+  image-rendering: pixelated;
+  box-shadow: var(--shadow);
+  cursor: crosshair;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.err-scene__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, rgba(10, 8, 18, 0) 35%, rgba(10, 8, 18, .45) 100%);
+}
+
+.err-lantern {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s;
+  will-change: transform;
+}
+
+.err-scene.is-lit .err-lantern {
+  opacity: 1;
+}
+
+.err-lantern__glow {
+  position: absolute;
+  left: -170px;
+  top: -170px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 120, .62), rgba(255, 190, 80, .26) 45%, rgba(255, 180, 70, 0) 72%);
+  mix-blend-mode: screen;
+  filter: blur(2px);
+}
+
+.err-lantern__icon {
+  position: absolute;
+  left: -13px;
+  top: -15px;
+  font-size: 24px;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(255, 180, 70, .85));
+}
+
+.err-torch {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .8s;
+}
+
+.err-torch.is-out {
+  opacity: 0;
+}
+
+.err-torch__glow {
+  position: absolute;
+  left: -90px;
+  top: -90px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 170, 60, .55), rgba(255, 150, 40, 0) 70%);
+  mix-blend-mode: screen;
+  animation: err-flicker 1.6s ease-in-out infinite;
+}
+
+.err-torch__icon {
+  position: absolute;
+  left: -11px;
+  top: -14px;
+  font-size: 20px;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(255, 150, 40, .9));
+}
+
+.err-credit {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  z-index: 2;
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, .45);
+  letter-spacing: .5px;
+}
+
+@keyframes err-flicker {
+  0%, 100% { opacity: .85; transform: scale(1); }
+  50% { opacity: .55; transform: scale(.92); }
+}
+
+@media (max-width: 720px) {
+  .err-title { font-size: 28px; letter-spacing: 1px; }
+  .err-scene { height: 320px; }
+  .err-lantern__glow { width: 260px; height: 260px; left: -130px; top: -130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .err-torch__glow {
+    animation: none;
+  }
+}

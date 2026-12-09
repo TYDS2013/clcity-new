@@ -1,0 +1,14 @@
+/* 翠林城 · 服务卡片样式 */
+.service-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px;}
+
+.service-card{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 18px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;}
+
+.service-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,43,34,.1);border-color:var(--primary-line);text-decoration:none;}
+
+.service-card__icon{font-size:26px;line-height:1;margin-bottom:10px;display:block;}
+
+.service-card__title{font-size:16px;font-weight:700;color:#1b3a29;margin:0 0 6px;}
+
+.service-card__desc{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0;}
+

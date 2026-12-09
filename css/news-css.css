@@ -1,0 +1,26 @@
+/* 翠林城 · 要闻列表样式 */
+.news-list{list-style:none;}
+
+.news-list li{border-bottom:1px dashed var(--line);}
+
+.news-list li:last-child{border-bottom:0;}
+
+.news-list a{display:flex;align-items:baseline;gap:12px;
+  padding:11px 4px;color:#2a3b31;font-size:15.5px;transition:color .15s,background .15s;}
+
+.news-list a:hover{color:var(--primary-dark);text-decoration:none;background:#f7fbf8;}
+
+.news-list time{flex:0 0 auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+.news-list .tag{flex:0 0 auto;font-size:12px;color:var(--primary-dark);background:var(--primary-soft);padding:1px 7px;border-radius:3px;}
+
+.news-list .title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+.news-list .empty{padding:26px 6px;color:var(--muted);text-align:center;font-size:14px;}
+
+.news-more{display:block;width:100%;margin-top:10px;padding:9px;
+  border:1px solid var(--line);background:#fbfdfc;color:#4b5f53;
+  border-radius:4px;cursor:pointer;font-size:14px;transition:all .2s;}
+
+.news-more:hover{background:var(--primary-soft);border-color:var(--primary-line);color:var(--primary-dark);}
+

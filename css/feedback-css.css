@@ -1,0 +1,27 @@
+/* 翠林城 · 反馈页样式 */
+.feedback-layout{display:flex;flex-direction:column;gap:22px;margin-bottom:40px;}
+
+.feedback-block{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;}
+
+.feedback-block h2{font-size:19px;color:var(--ink);margin:0 0 6px;padding-left:14px;position:relative;}
+
+.feedback-block h2::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:5px;height:18px;background:var(--primary);border-radius:2px;}
+
+.feedback-block__desc{font-size:14px;color:var(--muted);margin:0 0 16px;}
+
+.feedback-iframe{width:100%;border:0;border-radius:6px;background:#f7fbf8;display:block;}
+
+.feedback-iframe--form{height:640px;}
+
+.feedback-iframe--status{height:520px;}
+
+.feedback-placeholder{padding:40px 20px;text-align:center;color:var(--muted);font-size:14px;
+  background:#f7fbf8;border:1px dashed var(--line);border-radius:6px;}
+
+.feedback-placeholder code{background:#eef4f0;padding:2px 6px;border-radius:4px;font-size:13px;color:#1f6b45;}
+
+@media (max-width: 720px) {
+  .feedback-iframe--form{height:720px;}
+  .feedback-iframe--status{height:600px;}
+}
+
